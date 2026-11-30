@@ -16,6 +16,9 @@
   # Authenticate sudo with Touch ID. sudo_local writes /etc/pam.d/sudo_local,
   # which survives macOS updates (unlike patching /etc/pam.d/sudo directly).
   security.pam.services.sudo_local.touchIdAuth = true;
+  # pam_reattach lets Touch ID work inside terminal multiplexers (herdr, tmux),
+  # which otherwise detach from the GUI session and fall back to a password.
+  security.pam.services.sudo_local.reattach = true;
 
   system.defaults = {
     NSGlobalDomain = {
@@ -54,6 +57,12 @@
       "surfshark"
       "chatgpt"
       "sublime-text"  # GUI text editor; yazi opens text files in it (home.nix)
+      # Google Antigravity desktop app. The `agy` CLI is NOT in this cask: it was
+      # installed manually on 2026-11-30 to ~/.local/bin/agy via the official
+      # script (antigravity.google/cli/install.sh) and self-updates. The
+      # `antigravity-cli` cask failed on Homebrew 6.0.1 (command_wrapper DSL) and
+      # nixpkgs has no CLI package; switch to one of those once it works.
+      "antigravity"
     ];
   };
 }
